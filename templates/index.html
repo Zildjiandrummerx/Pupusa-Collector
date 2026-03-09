@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pupuseria El Therian</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <img src="{{ url_for('static', filename='images/therian.svg') }}" class="logo">
+    <h1 id="restaurantTitle">Pupuseria El Therian</h1>
+</header>
+
+{% if orders | selectattr("name","equalto","Maykol") | list | length > 0 %}
+
+<div class="maykol-warning">
+⚠️ Warning: Maykol already ordered. Do not let him near the reset button.
+</div>
+
+{% endif %}
+
+<div id="paisa-warning" class="maykol-warning" style="display:none;">
+⚠️ Los Colombianos que hablan mal no tienen derecho a Pupusas
+</div>
+
+<!-- ORDER FORM -->
+<form method="POST" action="/submit" class="order-form">
+
+    <label>Who's Ordering:</label>
+
+    <select name="name" id="nameSelect" required>
+        <option value="">-- Select your name --</option>
+
+        {% for n in names %}
+            <option value="{{ n }}">{{ n }}</option>
+        {% endfor %}
+    </select>
+
+
+    <div class="menu">
+
+        {% for flavor, price in pupusas.items() %}
+
+        <div class="pupusa-row">
+
+            <div class="flavor">
+                {{ flavor.replace('_',' ').title() }}
+                <span class="price">(${{ price }})</span>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                name="{{ flavor }}"
+                class="slider"
+                data-price="{{ price }}"
+            >
+
+            <div class="qty">0</div>
+            <div class="subtotal">$0.00</div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="total">
+        Total Order:
+        <span id="orderTotal">$0.00</span>
+    </div>
+
+
+    <button type="submit" class="submit-btn">
+        Add to Order
+    </button>
+
+</form>
+
+
+<div id="nameError" class="error-message">
+
+{% if error == "duplicate" %}
+Maykol, Deja de Joder — ya ordenaste.
+{% endif %}
+
+{% if error == "invalid" %}
+Maykol, deja de intentar hackear el dropdown. Escoge un nombre valido.
+{% endif %}
+
+{% if error == "empty" %}
+Maykol... tienes que ordenar al menos una pupusa.
+{% endif %}
+
+</div>
+
+
+<!-- RESET BUTTON -->
+<form method="POST" action="/reset">
+    <button type="submit" class="reset-btn">
+        Reset Entire Order
+    </button>
+</form>
+
+
+<!-- CURRENT ORDERS TABLE -->
+<h2>Current Orders</h2>
+
+<table>
+
+    <tr>
+        <th>Name</th>
+        <th>Flavors</th>
+        <th id="pupusaColumn">Pupusas</th>
+        <th>Total</th>
+    </tr>
+
+    {% for order in orders %}
+
+    <tr>
+
+        <td>{{ order.name }}</td>
+
+        <td>
+            {% for flavor, qty in order["items"].items() %}
+                {{ flavor.replace('_',' ').title() }} ({{ qty }})<br>
+            {% endfor %}
+        </td>
+
+        <td>{{ order.quantity }}</td>
+
+        <td>${{ order.total }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<!-- GROUP SUMMARY -->
+<div class="group-summary">
+
+    <h3 id="summaryTitle">Total Pupusas Ordered</h3>
+
+    <div class="big-number">
+        {{ total_pupusas }}
+    </div>
+
+
+    <h3>Total Cost For Entire Order</h3>
+
+    <div class="big-number">
+        ${{ total_cost }}
+    </div>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

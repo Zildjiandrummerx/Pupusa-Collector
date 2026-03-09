@@ -1,0 +1,354 @@
+/* ======================================================
+   GLOBAL PAGE STYLING
+   Base layout and typography
+   ====================================================== */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #000;
+
+    /* center the main container horizontally */
+    display: flex;
+    justify-content: center;
+
+    margin: 0;
+    padding: 20px;
+
+}
+
+
+/* ======================================================
+   MAIN PAGE CONTAINER
+   Limits page width so it stays readable on large screens
+   ====================================================== */
+
+.container {
+
+    width: 100%;
+    max-width: 700px;
+
+}
+
+
+/* ======================================================
+   HEADER
+   Logo + title at the top of the page
+   ====================================================== */
+
+header {
+
+    text-align: center;
+    margin-bottom: 30px;
+
+}
+
+.logo {
+
+    width: 150px;
+    margin-bottom: 10px;
+
+}
+
+h1 {
+
+    margin: 0;
+    font-size: 28px;
+
+}
+
+
+/* ======================================================
+   ORDER FORM SECTION
+   Name selector and main form area
+   ====================================================== */
+
+.order-form {
+
+    margin-bottom: 40px;
+
+}
+
+
+/* Dropdown for selecting who is ordering */
+
+select {
+
+    width: 100%;
+    padding: 10px;
+
+    margin: 10px 0 20px 0;
+
+    border: 1px solid black;
+
+}
+
+
+/* ======================================================
+   PUPUSA MENU LIST
+   Individual menu rows and hover effects
+   ====================================================== */
+
+.menu {
+
+    border-top: 1px solid black;
+
+}
+
+
+/* Each pupusa line (flavor + slider + price + subtotal) */
+
+.pupusa-row {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #ddd;
+
+    /* smooth hover animation */
+    transition: all .25s;
+
+}
+
+
+/* Highlight row when user hovers */
+
+.pupusa-row:hover {
+
+    background: #f6f6f6;
+    transform: scale(1.02);
+
+}
+
+/* Highlight rows where a large quantity was selected */
+
+.large-order {
+
+    background: #ffe8e8;
+    border-left: 4px solid red;
+
+}
+
+
+/* ======================================================
+   MENU ELEMENTS
+   Controls spacing for columns in each pupusa row
+   ====================================================== */
+
+.flavor {
+
+    width: 160px;
+
+}
+
+.price {
+
+    font-size: 12px;
+
+}
+
+.slider {
+
+    width: 150px;
+
+}
+
+.qty {
+
+    width: 30px;
+    text-align: center;
+
+}
+
+.subtotal {
+
+    width: 60px;
+    text-align: right;
+
+}
+
+
+/* ======================================================
+   ORDER TOTAL DISPLAY
+   Shows running total for current user's order
+   ====================================================== */
+
+.total {
+
+    margin-top: 20px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    text-align: right;
+
+}
+
+
+/* ======================================================
+   PRIMARY SUBMIT BUTTON
+   Sends the order to the server
+   ====================================================== */
+
+.submit-btn {
+
+    margin-top: 20px;
+
+    width: 100%;
+    padding: 14px;
+
+    background: black;
+    color: white;
+
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+/* Darken button slightly on hover */
+
+.submit-btn:hover {
+
+    background: #333;
+
+}
+
+
+/* ======================================================
+   ORDER HISTORY TABLE
+   Displays what everyone ordered
+   ====================================================== */
+
+table {
+
+    width: 100%;
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+}
+
+th,
+td {
+
+    border-bottom: 1px solid #ccc;
+
+    padding: 10px;
+    text-align: center;
+
+}
+
+
+/* Section headers (like "Order History") */
+
+h2 {
+
+    margin-top: 40px;
+
+}
+
+
+/* ======================================================
+   GROUP SUMMARY
+   Total count of pupusas for the entire team
+   ====================================================== */
+
+.group-summary {
+
+    margin-top: 40px;
+
+    border-top: 2px solid black;
+
+    padding-top: 20px;
+
+    text-align: center;
+
+}
+
+.big-number {
+
+    font-size: 32px;
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* ======================================================
+   ERROR MESSAGE
+   Appears when user submits empty order or invalid input
+   ====================================================== */
+
+.error-message {
+
+    color: red;
+    font-size: 14px;
+
+    margin-top: 8px;
+
+}
+
+
+/* ======================================================
+   RESET BUTTON
+   Clears the entire order list
+   ====================================================== */
+
+.reset-btn {
+
+    margin-top: 10px;
+
+    width: 100%;
+    padding: 14px;
+
+    background: #aa0000;
+    color: white;
+
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+
+/* Slightly brighter red when hovered */
+
+.reset-btn:hover {
+
+    background: #cc0000;
+
+}
+
+
+/* ======================================================
+   MAYKOL WARNING BOX
+   Special alert displayed if Maykol has already ordered
+   ====================================================== */
+
+.maykol-warning {
+
+    background: #fff3cd;
+    border: 2px solid #ffcc00;
+
+    padding: 12px;
+    margin-bottom: 20px;
+
+    font-weight: bold;
+    text-align: center;
+
+}

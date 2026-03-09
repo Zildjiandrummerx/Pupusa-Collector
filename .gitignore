@@ -1,0 +1,9 @@
+# Ignore local git automation scripts
+gitPusher.sh
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment files
+.env
